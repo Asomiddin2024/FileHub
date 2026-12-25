@@ -1,0 +1,303 @@
+@import 'tailwindcss';
+@import '../../vendor/livewire/flux/dist/flux.css';
+@import 'bootstrap/dist/css/bootstrap.min.css';
+
+@source "../views";
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../vendor/livewire/flux-pro/stubs/**/*.blade.php';
+@source '../../vendor/livewire/flux/stubs/**/*.blade.php';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+
+    --color-zinc-50: #fafafa;
+    --color-zinc-100: #f5f5f5;
+    --color-zinc-200: #e5e5e5;
+    --color-zinc-300: #d4d4d4;
+    --color-zinc-400: #a3a3a3;
+    --color-zinc-500: #737373;
+    --color-zinc-600: #525252;
+    --color-zinc-700: #404040;
+    --color-zinc-800: #262626;
+    --color-zinc-900: #171717;
+    --color-zinc-950: #0a0a0a;
+
+    --color-accent: var(--color-neutral-800);
+    --color-accent-content: var(--color-neutral-800);
+    --color-accent-foreground: var(--color-white);
+}
+
+@layer theme {
+    .dark {
+        --color-accent: var(--color-white);
+        --color-accent-content: var(--color-white);
+        --color-accent-foreground: var(--color-neutral-800);
+    }
+}
+
+@layer base {
+
+    *,
+    ::after,
+    ::before,
+    ::backdrop,
+    ::file-selector-button {
+        border-color: var(--color-gray-200, currentColor);
+    }
+}
+
+:root {
+    color-scheme: light;
+    --fh-ink: #172033;
+    --fh-muted: #69758b;
+    --fh-primary: #5b5ce2;
+    --fh-surface: #ffffff;
+    --fh-border: #e7eaf1;
+    --fh-canvas: #f4f6fb;
+}
+
+body.filehub-body,
+body.auth-page {
+    min-height: 100vh;
+    background: var(--fh-canvas);
+    color: var(--fh-ink);
+    font-family: 'Instrument Sans', Inter, ui-sans-serif, system-ui, sans-serif;
+}
+
+.app-navbar {
+    background: linear-gradient(110deg, #171b35 0%, #242956 58%, #393d7b 100%);
+    box-shadow: 0 8px 26px rgb(26 31 62 / 18%);
+}
+
+.app-brand-mark {
+    display: inline-grid;
+    width: 2.15rem;
+    height: 2.15rem;
+    place-items: center;
+    border-radius: .75rem;
+    background: rgb(255 255 255 / 15%);
+}
+
+.app-brand-mark svg {
+    width: 1.25rem;
+}
+
+.app-navbar .navbar-brand {
+    font-weight: 700;
+    letter-spacing: -.03em;
+}
+
+.app-navbar .nav-link {
+    color: rgb(255 255 255 / 72%);
+    font-weight: 500;
+    transition: color .2s ease, background-color .2s ease;
+}
+
+.app-navbar .nav-link:hover,
+.app-navbar .nav-link.active {
+    color: #fff;
+}
+
+.app-navbar .nav-link.active {
+    border-radius: .7rem;
+    background: rgb(255 255 255 / 12%);
+}
+
+.app-content {
+    max-width: 1440px;
+    min-height: calc(100vh - 9.5rem);
+    margin-inline: auto;
+}
+
+.app-footer {
+    color: var(--fh-muted);
+    font-size: .82rem;
+}
+
+.page-heading {
+    margin: 0;
+    color: var(--fh-ink);
+    font-size: clamp(1.6rem, 3vw, 2.15rem);
+    font-weight: 700;
+    letter-spacing: -.045em;
+}
+
+.page-subtitle {
+    margin: .4rem 0 0;
+    color: var(--fh-muted);
+}
+
+.fh-card {
+    overflow: hidden;
+    border: 1px solid var(--fh-border);
+    border-radius: 1rem;
+    background: var(--fh-surface);
+    box-shadow: 0 8px 28px rgb(24 34 61 / 4%);
+    transition: transform .22s ease, box-shadow .22s ease, border-color .22s ease;
+}
+
+a.fh-card:hover {
+    transform: translateY(-3px);
+    border-color: #d7d9fa;
+    box-shadow: 0 16px 36px rgb(24 34 61 / 9%);
+}
+
+.fh-card-body {
+    padding: clamp(1.1rem, 2.5vw, 1.6rem);
+}
+
+.fh-hero {
+    position: relative;
+    overflow: hidden;
+    border: 0;
+    border-radius: 1.25rem;
+    background: linear-gradient(120deg, #25294f, #5154bb 72%, #7779df);
+    color: white;
+    box-shadow: 0 18px 44px rgb(49 52 132 / 20%);
+}
+
+.fh-hero::after {
+    position: absolute;
+    top: -5rem;
+    right: -3rem;
+    width: 17rem;
+    height: 17rem;
+    border: 1px solid rgb(255 255 255 / 18%);
+    border-radius: 50%;
+    box-shadow: 0 0 0 2rem rgb(255 255 255 / 5%), 0 0 0 4rem rgb(255 255 255 / 4%);
+    content: '';
+    pointer-events: none;
+}
+
+.fh-hero .text-white-50 {
+    color: rgb(255 255 255 / 72%) !important;
+}
+
+.fh-stat {
+    min-height: 8rem;
+}
+
+.fh-stat-value {
+    color: var(--fh-ink);
+    font-size: 2rem;
+    font-weight: 700;
+    letter-spacing: -.05em;
+}
+
+.fh-icon {
+    display: inline-grid;
+    width: 2.65rem;
+    height: 2.65rem;
+    place-items: center;
+    border-radius: .85rem;
+    background: #f0f0ff;
+    color: var(--fh-primary);
+    font-size: 1.2rem;
+}
+
+.btn-primary {
+    --bs-btn-bg: var(--fh-primary);
+    --bs-btn-border-color: var(--fh-primary);
+    --bs-btn-hover-bg: #4b4cc6;
+    --bs-btn-hover-border-color: #4b4cc6;
+    --bs-btn-active-bg: #4142b4;
+    --bs-btn-active-border-color: #4142b4;
+}
+
+.btn,
+.form-control,
+.form-select {
+    border-radius: .7rem;
+}
+
+.form-control,
+.form-select {
+    border-color: #dfe3ec;
+    padding: .7rem .85rem;
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: #9b9cf0;
+    box-shadow: 0 0 0 .22rem rgb(91 92 226 / 13%);
+}
+
+.table > :not(caption) > * > * {
+    padding: .9rem 1rem;
+    border-bottom-color: #edf0f5;
+}
+
+.table thead th {
+    color: #737f92;
+    font-size: .72rem;
+    font-weight: 700;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+}
+
+.badge {
+    border-radius: 999px;
+    font-weight: 600;
+}
+
+.auth-card {
+    border: 1px solid var(--fh-border);
+    border-radius: 1.25rem;
+    background: #fff;
+    box-shadow: 0 24px 70px rgb(24 34 61 / 10%);
+}
+
+.auth-brand {
+    color: var(--fh-ink);
+    font-size: 1.3rem;
+    font-weight: 750;
+    letter-spacing: -.04em;
+    text-decoration: none;
+}
+
+.reveal {
+    opacity: 0;
+    transform: translateY(14px);
+    transition: opacity .55s ease, transform .55s cubic-bezier(.2, .7, .2, 1);
+}
+
+.reveal.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+    }
+
+    .reveal {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+[data-flux-field] {
+    @apply grid gap-2;
+}
+
+[data-flux-label] {
+    @apply  !mb-0 !leading-tight;
+}
+
+input:focus[data-flux-control],
+textarea:focus[data-flux-control],
+select:focus[data-flux-control] {
+    @apply outline-hidden ring-2 ring-accent ring-offset-2 ring-offset-accent-foreground;
+}
+
+/* \[:where(&)\]:size-4 {
+    @apply size-4;
+} */
